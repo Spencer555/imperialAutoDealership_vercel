@@ -1,0 +1,60 @@
+{% extends 'layout/index.html' %}
+{% load static %}
+
+{% block content %}
+<h4 class="text-2xl font-bold text-blue-700 text-center mt-10">Contact Enquiry</h4>
+
+<div class="max-w-xl mx-auto mt-8 px-4">
+  <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+
+    <!-- Header -->
+    <div class="px-6 py-4 border-b border-gray-100 text-center">
+      <h6 class="text-lg font-semibold text-blue-700">{{ contact_us.name|upper }}</h6>
+    </div>
+
+    <!-- Contact Details List -->
+    <ul class="divide-y divide-gray-100 text-sm text-blue-700">
+      <li class="px-6 py-3"><strong>Sender:</strong> {{ contact_us.name|capfirst }}</li>
+      <li class="px-6 py-3"><strong>Sent:</strong> {{ contact_us.created }}</li>
+      <li class="px-6 py-3"><strong>Contact:</strong> {{ contact_us.contact }}</li>
+      <li class="px-6 py-3"><strong>Email:</strong> {{ contact_us.email }}</li>
+    </ul>
+
+    <!-- Message Accordion -->
+    <div class="px-6 py-4">
+      <div class="border rounded-lg overflow-hidden">
+        <button 
+          class="w-full text-left px-4 py-3 bg-blue-50 text-blue-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"
+          onclick="document.getElementById('messageBody').classList.toggle('hidden')"
+        >
+          Message
+        </button>
+        <div id="messageBody" class="p-4 bg-white text-gray-800 border-t">
+          {{ contact_us.enquiry }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center px-6 py-4 border-t">
+      <form method="POST">
+        {% csrf_token %}
+        {% if contact_us.attended_to %}
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded">
+          Unattend To
+        </button>
+        {% else %}
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded">
+          Attend To
+        </button>
+        {% endif %}
+      </form>
+
+      <a href="{% url 'delete-contact-enquiry' contact_us.id contact_us.slug %}"
+         class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded">
+        Delete
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

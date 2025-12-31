@@ -1,0 +1,90 @@
+{% extends 'layout/index.html' %} 
+{% block content %}
+
+<!-- Title -->
+<h4 class="text-center text-2xl font-bold text-blue-800 my-6">
+  ({{ count }}) Unapproved Accessories Listings
+</h4>
+
+<!-- Search -->
+<div class="max-w-3xl mx-auto mb-8">
+  <form action="{% url 'search-list-unapproved-accessories' %}" method="GET" 
+        class="flex w-full">
+    <input 
+      type="search" 
+      name="q" 
+      placeholder="Search Unapproved Accessories" 
+      class="flex-grow px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+    <button 
+      type="submit" 
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-r-md flex items-center justify-center"
+    >
+      {% include "svgs/search.html" %}
+    </button>
+  </form>
+</div>
+
+<!-- Accessories Grid -->
+<div class="container mx-auto px-4 mb-10">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6">
+    {% for accessory in list_acc %}
+    <a href="{% url 'detail-list-accessories' accessory.id accessory.slug %}" class="block group">
+      <div class="bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg transition">
+        <!-- Image -->
+        <img src="{{ accessory.main_image.url }}" alt="{{ accessory.name }}" 
+             class="w-full h-40 object-cover group-hover:scale-105 transition duration-300">
+        
+        <!-- Body -->
+        <div class="p-3 space-y-1">
+          <h6 class="font-semibold text-gray-800 text-sm truncate">
+            {{ accessory.name|capfirst|truncatechars:29 }}
+          </h6>
+          <p class="text-gray-600 text-xs truncate">
+            {{ accessory.description|capfirst|truncatechars:50 }}
+          </p>
+          <p class="text-blue-700 text-xs">Posted: {{ accessory.created|date:"D M Y" }}</p>
+          <p class="text-blue-700 text-xs">Email: {{ accessory.email }}</p>
+          <p class="text-blue-700 text-xs">Price: &#8373;{{ accessory.price }}</p>
+          <p class="text-blue-700 text-xs">Contact: {{ accessory.contact_no }}</p>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Pagination -->
+<div class="flex justify-center mt-10">
+  {% if is_paginated and page_obj.has_other_pages %}
+  <nav class="flex items-center space-x-2">
+    {% if page_obj.has_previous %}
+      <a href="?page=1" class="px-3 py-1 rounded-md border text-sm hover:bg-gray-100">First</a>
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1 rounded-md border text-sm hover:bg-gray-100">Previous</a>
+    {% else %}
+      <span class="px-3 py-1 rounded-md border text-sm text-gray-400">First</span>
+      <span class="px-3 py-1 rounded-md border text-sm text-gray-400">Previous</span>
+    {% endif %}
+
+    {% for i in page_obj.paginator.page_range %}
+      {% if i == page_obj.number %}
+        <span class="px-3 py-1 rounded-md bg-blue-600 text-white text-sm">{{ i }}</span>
+      {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+        <a href="?page={{ i }}" class="px-3 py-1 rounded-md border text-sm hover:bg-gray-100">{{ i }}</a>
+      {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+        <span class="px-3 py-1 text-gray-500">...</span>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1 rounded-md border text-sm hover:bg-gray-100">Next</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-1 rounded-md border text-sm hover:bg-gray-100">Last</a>
+    {% else %}
+      <span class="px-3 py-1 rounded-md border text-sm text-gray-400">Next</span>
+      <span class="px-3 py-1 rounded-md border text-sm text-gray-400">Last</span>
+    {% endif %}
+  </nav>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'layout/index.html' %} {% block content %}
+
+<h2 class="text-3xl text-center text-blue-700 font-semibold my-6">Analytics</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 px-4">
+    {% for stat in analytics_data %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <h5 class="text-lg font-bold">{{ stat.label }}</h5>
+        <p class="text-gray-700">{{ stat.value }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="max-w-4xl mx-auto my-6">
+    <form action="{% url 'search-analytics' %}" method="GET" class="flex gap-2">
+        <input name="q" type="search" value="{{ query }}" placeholder="Analytics" class="w-full border border-gray-300 rounded px-3 py-2">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">{% include "svgs/search.html" %}</button>
+    </form>
+</div>
+
+<h4 class="text-center text-lg font-medium text-blue-600">({{ count }}) Result(s) For "{{ query }}" Found</h4>
+
+<div class="overflow-auto mt-6">
+    <table class="min-w-full text-sm text-left border border-gray-200">
+        <thead class="bg-gray-100 font-semibold">
+            <tr>
+                <th class="px-4 py-2">Date</th>
+                <th class="px-4 py-2">Username</th>
+                <th class="px-4 py-2">IP Address</th>
+                <th class="px-4 py-2">Times</th>
+                <th class="px-4 py-2">Last Visit</th>
+                <th class="px-4 py-2">Device</th>
+                <th class="px-4 py-2">Brand</th>
+                <th class="px-4 py-2">Model</th>
+                <th class="px-4 py-2">Browser</th>
+                <th class="px-4 py-2">Browser Ver</th>
+                <th class="px-4 py-2">Browser Ver Str</th>
+                <th class="px-4 py-2">OS</th>
+                <th class="px-4 py-2">OS Ver</th>
+                <th class="px-4 py-2">OS Ver Str</th>
+                <th class="px-4 py-2">Mobile</th>
+                <th class="px-4 py-2">Tablet</th>
+                <th class="px-4 py-2">Touch</th>
+                <th class="px-4 py-2">Pc</th>
+                <th class="px-4 py-2">Bot</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in ipData %}
+            <tr class="border-t">
+                <td class="px-4 py-2">{{ data.date_visited }}</td>
+                <td class="px-4 py-2">{{ data.user }}</td>
+                <td class="px-4 py-2">{{ data.ipaddress }}</td>
+                <td class="px-4 py-2">{{ data.times_views }}</td>
+                <td class="px-4 py-2">{{ data.time_visited }}</td>
+                <td class="px-4 py-2">{{ data.device_family }}</td>
+                <td class="px-4 py-2">{{ data.device_brand }}</td>
+                <td class="px-4 py-2">{{ data.device_model }}</td>
+                <td class="px-4 py-2">{{ data.browser_family }}</td>
+                <td class="px-4 py-2">{{ data.browser_version }}</td>
+                <td class="px-4 py-2">{{ data.browser_version_string }}</td>
+                <td class="px-4 py-2">{{ data.os_family }}</td>
+                <td class="px-4 py-2">{{ data.os_version }}</td>
+                <td class="px-4 py-2">{{ data.os_version_string }}</td>
+                <td class="px-4 py-2">{{ data.is_mobile }}</td>
+                <td class="px-4 py-2">{{ data.is_tablet }}</td>
+                <td class="px-4 py-2">{{ data.is_touch_capable }}</td>
+                <td class="px-4 py-2">{{ data.is_pc }}</td>
+                <td class="px-4 py-2">{{ data.is_bot }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="flex justify-center my-4">
+    <ul class="inline-flex items-center -space-x-px">
+        {% if page_obj.has_previous %}
+        <li><a class="px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg" href="?q={{ query }}&page=1">First</a></li>
+        <li><a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300" href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% else %}
+        <li><span class="px-3 py-2 ml-0 text-gray-400 bg-gray-100 border border-gray-300 rounded-l-lg">First</span></li>
+        <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300">Previous</span></li>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+            {% if i == page_obj.number %}
+            <li><span class="px-3 py-2 text-blue-600 bg-blue-100 border border-gray-300">{{ i }}</span></li>
+            {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+            <li><a class="px-3 py-2 text-gray-500 bg-white border border-gray-300" href="?q={{ query }}&page={{ i }}">{{ i }}</a></li>
+            {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+            <li><span class="px-3 py-2 text-gray-400 bg-white border border-gray-300">...</span></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li><a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300" href="?q={{ query }}&page={{ page_obj.next_page_number }}">Next</a></li>
+        <li><a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg" href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}">Last</a></li>
+        {% else %}
+        <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300">Next</span></li>
+        <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300 rounded-r-lg">Last</span></li>
+        {% endif %}
+    </ul>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,120 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+  {% load widget_tweaks%}
+  
+    <!-- Title -->
+  <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">
+    List Car For Rent
+  </h1>
+
+  <div class="bg-white rounded-2xl shadow-lg p-8">
+    <!-- Error -->
+    <div class="mb-4 text-center">
+      <small class="text-red-500">{{list_car_rental_form.errors|capfirst}}</small>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Car -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Car</label>
+        {{list_car_rental_form.car|add_class:"w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"}}
+      </div>
+
+      <!-- Location -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Location</label>
+        {{list_car_rental_form.location|add_class:"w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"}}
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Contact Number</label>
+        {{list_car_rental_form.contact_no|add_class:"w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"}}
+      </div>
+
+      <!-- Region -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Region</label>
+        {{list_car_rental_form.region|add_class:"w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"}}
+      </div>
+
+      <!-- Main Image -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Main Image</label>
+        {{list_car_rental_form.main_image|add_class:"w-full border rounded-lg px-3 py-2"}}
+      </div>
+
+      <!-- Rate + Per -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Rate</label>
+          {{list_car_rental_form.rate|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Per</label>
+          {{list_car_rental_form.per|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+      </div>
+
+      <!-- Extra Images -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Image 1</label>
+          {{list_car_rental_form.image_1|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Image 2</label>
+          {{list_car_rental_form.image_2|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Image 3</label>
+          {{list_car_rental_form.image_3|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Image 4</label>
+          {{list_car_rental_form.image_4|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Exterior Color</label>
+          {{list_car_rental_form.color|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Interior Color</label>
+          {{list_car_rental_form.interior_color|add_class:"w-full border rounded-lg px-3 py-2"}}
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Description</label>
+        {{list_car_rental_form.description|add_class:"w-full border rounded-lg px-3 py-2 h-28 focus:outline-none focus:ring-2 focus:ring-blue-500"}}
+      </div>
+
+      <!-- Accessories -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Accessories</label>
+        {{list_car_rental_form.accessories|add_class:"w-full border rounded-lg px-3 py-2"}}
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+        {{list_car_rental_form.email|add_class:"w-full border rounded-lg px-3 py-2"}}
+      </div>
+
+      <!-- Hidden -->
+      <input type="hidden" name="type" value="list_car_rental" />
+
+      <!-- Button -->
+      <button type="submit"
+        class="w-full py-3 bg-blue-700 text-white font-semibold rounded-xl shadow-md hover:bg-blue-800 transition">
+        List Car For Rent
+      </button>
+    </form>
+  </div>
+</div>

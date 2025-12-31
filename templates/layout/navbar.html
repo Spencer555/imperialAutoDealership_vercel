@@ -1,0 +1,49 @@
+{% load static %}
+<nav class="bg-[#0077be] px-4 py-3 shadow-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap">
+    
+    <!-- Logo -->
+    <div class="flex-shrink-0">
+      <a href="/" class="flex items-center space-x-2">
+        <img src="{% static 'assets/logo.svg' %}" alt="Logo" class="h-12 w-12" />
+        <span class="text-white font-bold text-lg hidden sm:inline-block">Imperial Auto</span>
+      </a>
+    </div>
+
+    <!-- Large Screen Nav -->
+    <ul class="hidden sm:flex space-x-6 items-center">
+      <li><a href="{% url 'list-car' %}" class="text-white font-semibold hover:text-yellow-300 transition">CARS</a></li>
+      <li><a href="{% url 'list-accessory' %}" class="text-white font-semibold hover:text-yellow-300 transition">ACCESSORIES</a></li>
+      <li><a href="{% url 'services-home' %}" class="text-white font-semibold hover:text-yellow-300 transition">SERVICES</a></li>
+      <li><a href="{% url 'list-car-rental' %}" class="text-white font-semibold hover:text-yellow-300 transition">RENTALS</a></li>
+    </ul>
+
+    <!-- Small Screen Nav (Icons Only) -->
+    <ul class="flex sm:hidden items-center space-x-4">
+      <li>
+        <a href="{% url 'list-car' %}" title="Cars">
+          <img src="{% static 'assets/cars.svg' %}" alt="Cars" class="w-7 h-7 text-white" />
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'list-accessory' %}" title="Accessories">
+          <img src="{% static 'assets/accessories.svg' %}" alt="Accessories" class="w-7 h-7 text-white" />
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'services-home' %}" title="Services">
+          <img src="{% static 'assets/services.svg' %}" alt="Services" class="w-7 h-7 text-white" />
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'list-car-rental' %}" title="Rentals">
+          <img src="{% static 'assets/rental.svg' %}" alt="Rentals" class="w-7 h-7 text-white" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+{% if user.is_staff or user.is_superuser %}
+  {% include 'layout/staff_navbar.html' %}
+{% endif %}

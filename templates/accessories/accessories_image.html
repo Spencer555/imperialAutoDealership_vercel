@@ -1,0 +1,57 @@
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+  <!-- Main Image Display -->
+  <div class="mb-6 h-52">
+    <img id="mainImage" src="{{ accessory.main_image.url }}" alt="Main Image" class="w-full h-full object-cover rounded border" />
+  </div>
+
+  <!-- Thumbnail Images -->
+  <div class="flex gap-4 overflow-x-auto pb-4">
+    <div class="flex-shrink-0 w-24 h-24 rounded overflow-hidden border cursor-pointer">
+      <img onclick="changeMainImage(this.src)" src="{{ accessory.main_image.url }}" alt="Main Image Thumbnail" class="w-full h-full object-cover" />
+    </div>
+
+    {% for image in accessory_image %}
+    <div class="flex-shrink-0 w-24 h-24 rounded overflow-hidden border relative cursor-pointer">
+      <img onclick="changeMainImage(this.src)" src="{{ image.image.url }}" alt="Accessory Image Thumbnail" class="w-full h-full object-cover" />
+      {% if user.is_staff or user.is_superuser %}
+      <button 
+        data-bs-toggle="collapse"
+        href="#collapseExample{{ image.id }}"
+        role="button"
+        aria-expanded="false"
+        aria-controls="collapseExample{{ image.id }}"
+        class="absolute top-1 right-1 bg-white bg-opacity-75 rounded-full p-1 hover:bg-opacity-100"
+        title="Delete image"
+      >
+        {% include "svgs/delete.html" %}
+      </button>
+
+      <div class="collapse absolute top-full mt-2 left-0 w-full z-10" id="collapseExample{{ image.id }}">
+        <form method="POST" class="bg-white shadow p-2 rounded flex justify-center gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ image.id }}">
+          <input type="hidden" name="slug" value="{{ image.slug }}">
+          <input type="hidden" name="type" value="delete">
+          <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-sm px-2 py-1 rounded">
+            {% include "svgs/delete_image.html" %}
+          </button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  function changeMainImage(src) {
+    const mainImg = document.getElementById('mainImage');
+    if (mainImg) {
+      mainImg.src = src;
+    }
+  }
+</script>
+
+{% endblock %}

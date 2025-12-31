@@ -1,0 +1,78 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<h4 class="my-6 text-center text-2xl font-bold text-blue-900">
+  ({{ count }}) Unapproved Driving Schools
+</h4>
+
+<!-- Search -->
+<div class="max-w-2xl mx-auto mb-10">
+  <form action="{% url 'search-list-unapproved-drv-sch' %}" method="GET" class="flex">
+    {% csrf_token %}
+    <input 
+      type="search" 
+      name="q" 
+      placeholder="Search unapproved driving schools..." 
+      class="flex-grow border border-gray-300 rounded-l-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+    >
+    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-r-lg flex items-center">
+      {% include "svgs/search.html" %}
+    </button>
+  </form>
+</div>
+
+<!-- Grid -->
+<div class="container mx-auto px-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {% for drvLesson in drv_sch %}
+      <a href="{% url 'detail-list-drv-sch' drvLesson.id drvLesson.slug %}" class="block">
+        <div class="bg-white shadow rounded-lg p-4 hover:shadow-lg transition">
+          <p class="text-sm text-gray-700"><span class="font-semibold">Name:</span> {{ drvLesson.name }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Location:</span> {{ drvLesson.location }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Contact:</span> {{ drvLesson.contact_no }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Email:</span> {{ drvLesson.email }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Sent:</span> {{ drvLesson.created }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Region:</span> {{ drvLesson.region }}</p>
+          <p class="text-sm text-gray-700"><span class="font-semibold">Sch Name:</span> {{ drvLesson.driving_sch_name }}</p>
+        </div>
+      </a>
+    {% empty %}
+      <p class="col-span-full text-center text-gray-500">No unapproved driving schools found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="mt-10 flex justify-center">
+  <nav class="inline-flex rounded-md shadow">
+    {% if page_obj.has_previous %}
+      <a href="?page=1" class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-l-md">First</a>
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200">Previous</a>
+    {% else %}
+      <span class="px-3 py-2 bg-gray-200 text-gray-400 rounded-l-md">First</span>
+      <span class="px-3 py-2 bg-gray-200 text-gray-400">Previous</span>
+    {% endif %}
+
+    {% for i in page_obj.paginator.page_range %}
+      {% if i == page_obj.number %}
+        <span class="px-3 py-2 bg-blue-600 text-white">{{ i }}</span>
+      {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+        <a href="?page={{ i }}" class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200">{{ i }}</a>
+      {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+        <span class="px-3 py-2 bg-gray-200 text-gray-400">…</span>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200">Next</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-r-md">Last</a>
+    {% else %}
+      <span class="px-3 py-2 bg-gray-200 text-gray-400">Next</span>
+      <span class="px-3 py-2 bg-gray-200 text-gray-400 rounded-r-md">Last</span>
+    {% endif %}
+  </nav>
+</div>
+{% endif %}
+
+{% endblock %}

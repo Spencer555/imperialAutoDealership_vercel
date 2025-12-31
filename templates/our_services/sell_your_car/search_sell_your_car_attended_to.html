@@ -1,0 +1,92 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <!-- Page Title -->
+  <h2 class="text-xl md:text-2xl font-semibold text-center text-blue-700 mb-6">
+    ({{ count }}) Attended Sell Car Enquiries for "{{ query }}" Found
+  </h2>
+
+  <!-- Search -->
+  <form action="{% url 'search-list-sell-your-car-attended-to' %}" method="GET" class="flex justify-center mb-8">
+    <div class="flex w-full max-w-2xl shadow-sm">
+      <input 
+        class="w-full border border-gray-300 rounded-l px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" 
+        type="search" 
+        name="q" 
+        placeholder="Search Attended Enquiries" 
+        aria-label="Search"
+        value="{{ query }}"
+      >
+      <button 
+        class="bg-blue-600 text-white px-4 py-2 rounded-r hover:bg-blue-700" 
+        type="submit">
+        {% include "svgs/search.html" %}
+      </button>
+    </div>
+  </form>
+
+  <!-- Results Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for enquiry in sell_your_car %}
+    <a href="{% url 'detail-sell-your-car' enquiry.id enquiry.slug %}" class="block hover:shadow-lg transition duration-300">
+      <div class="bg-white border rounded-lg shadow p-4">
+        <p class="text-sm"><strong>Model:</strong> {{ enquiry.makes_and_model }}</p>
+        <p class="text-sm"><strong>Seller:</strong> {{ enquiry.your_name }}</p>
+        <p class="text-sm"><strong>Region:</strong> {{ enquiry.region }}</p>
+        <p class="text-sm"><strong>Contact:</strong> {{ enquiry.contact }}</p>
+        <p class="text-sm"><strong>Price:</strong> {{ enquiry.price }}</p>
+        <p class="text-sm"><strong>Email:</strong> {{ enquiry.email }}</p>
+        <p class="text-sm"><strong>Sent:</strong> {{ enquiry.created }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p class="col-span-full text-center text-gray-500">No attended sell car enquiries found for "{{ query }}".</p>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if is_paginated and page_obj.has_other_pages %}
+  <div class="mt-8">
+    <nav class="flex justify-center">
+      <ul class="inline-flex items-center space-x-1 text-sm">
+        {% if page_obj.has_previous %}
+        <li>
+          <a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200" href="?q={{ query }}&page=1">First</a>
+        </li>
+        <li>
+          <a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200" href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Previous</a>
+        </li>
+        {% else %}
+        <li><span class="px-3 py-1 text-gray-400">First</span></li>
+        <li><span class="px-3 py-1 text-gray-400">Previous</span></li>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+          {% if i == page_obj.number %}
+          <li><span class="px-3 py-1 bg-blue-600 text-white rounded">{{ i }}</span></li>
+          {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+          <li><a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200" href="?q={{ query }}&page={{ i }}">{{ i }}</a></li>
+          {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+          <li><span class="px-3 py-1 text-gray-500">...</span></li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li>
+          <a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200" href="?q={{ query }}&page={{ page_obj.next_page_number }}">Next</a>
+        </li>
+        <li>
+          <a class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200" href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}">Last</a>
+        </li>
+        {% else %}
+        <li><span class="px-3 py-1 text-gray-400">Next</span></li>
+        <li><span class="px-3 py-1 text-gray-400">Last</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

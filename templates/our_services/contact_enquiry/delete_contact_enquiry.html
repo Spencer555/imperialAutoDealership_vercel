@@ -1,0 +1,33 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="max-w-xl mx-auto my-12 px-4">
+  <form method="POST" class="bg-white border border-gray-200 shadow-lg rounded-xl overflow-hidden">
+    {% csrf_token %}
+
+    <!-- Header -->
+    <div class="bg-red-50 px-6 py-4 border-b border-gray-100 text-center">
+      <h4 class="text-xl font-semibold text-red-700">Delete {{ rent_car.car|capfirst }}?</h4>
+    </div>
+
+    <!-- Body -->
+    <div class="px-6 py-8 text-center">
+      <h6 class="text-lg font-medium text-red-600 mb-2">Are you sure you want to delete?</h6>
+      <p class="text-gray-600 text-sm">This action is <strong>irreversible</strong>.</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-between items-center px-6 py-4 bg-gray-50 border-t">
+      <button type="submit" class="w-1/3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded">
+        Confirm
+      </button>
+
+      <a href="{% url 'detail-contact-enquiry-to' contact_us.id contact_us.slug %}"
+         class="w-1/3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm text-center font-semibold rounded">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

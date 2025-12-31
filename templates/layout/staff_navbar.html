@@ -1,0 +1,68 @@
+ <style>
+  /* Tailwind-friendly beautiful horizontal scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #cbd5e1; /* slate-300 */
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #3b82f6; /* blue-500 */
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #2563eb; /* blue-600 */
+  }
+
+  .custom-scrollbar {
+    scrollbar-color: #3b82f6 #cbd5e1;
+    scrollbar-width: thin;
+  }
+</style>
+
+<div class="overflow-x-auto bg-[#0077be] text-white whitespace-nowrap border-b border-white custom-scrollbar">
+  <ul class="flex space-x-2 px-4 py-3 min-w-max text-sm font-semibold">
+    
+    <li><a href="{% url 'create-accessory' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Create Accessory</a></li>
+    <li><a href="{% url 'list-accessory-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Accessory Enquiries (UnApproved)</a></li>
+    <li><a href="{% url 'list-accessory-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Accessory Enquiries (Approved)</a></li>
+
+    <li><a href="{% url 'create-car' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Add Car</a></li>
+    <li><a href="{% url 'list-car-enquiry-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Enquiries (UnApproved)</a></li>
+    <li><a href="{% url 'list-car-enquiry-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Enquiries (Approved)</a></li>
+
+    <li><a href="{% url 'create-car-rental' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Add Car Rental</a></li>
+    <li><a href="{% url 'list-car-rent-enquiry-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Rent Requests (UnApproved)</a></li>
+    <li><a href="{% url 'list-car-rent-enquiry-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Rent Requests (Approved)</a></li>
+
+    <li><a href="{% url 'list-contact-enquiry-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Contact Enquiries (UnApproved)</a></li>
+    <li><a href="{% url 'list-contact-enquiry-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Contact Enquiries (Approved)</a></li>
+
+    <li><a href="{% url 'list-ship-car-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Ship Car Requests (UnApproved)</a></li>
+    <li><a href="{% url 'list-ship-car-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Ship Car Requests (Approved)</a></li>
+
+    <li><a href="{% url 'sell-your-car-not-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Sell Car Requests (UnApproved)</a></li>
+    <li><a href="{% url 'sell-your-car-attended-to' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Sell Car Requests (Approved)</a></li>
+
+    <li><a href="{% url 'list-approved-drv-sch' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Driving Schools (Approved)</a></li>
+    <li><a href="{% url 'list-unapproved-drv-sch' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Driving Schools (UnApproved)</a></li>
+
+    <li><a href="{% url 'approved-req-drv-sch' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Driving School Requests (Approved)</a></li>
+    <li><a href="{% url 'unapproved-req-drv-sch' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Driving School Requests (UnApproved)</a></li>
+
+    <li><a href="{% url 'list-approved-accessories' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Accessories (Approved)</a></li>
+    <li><a href="{% url 'list-unapproved-accessories' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Accessories (UnApproved)</a></li>
+
+    <li><a href="{% url 'list-approved-car-rental' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Rental (Approved)</a></li>
+
+    <li><a href="{% url 'list-unapproved-car-rental' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Car Rental (UnApproved)</a></li>
+
+    {% if user.is_superuser %}
+    <li><a href="{% url 'analytics' %}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition">Analytics</a></li>
+    {% endif %}
+  </ul>
+</div>

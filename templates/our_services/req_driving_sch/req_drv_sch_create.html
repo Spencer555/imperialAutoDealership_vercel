@@ -1,0 +1,74 @@
+{% load widget_tweaks %}
+
+<div class="max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-8 my-12 border border-gray-200">
+  <!-- Header -->
+  <div class="mb-6 text-center">
+    <h2 class="text-3xl font-bold text-gray-800">Request Driving School</h2>
+    <p class="text-gray-500 text-sm mt-1">Fill out the form to make a request.</p>
+  </div>
+
+  <!-- Error Message -->
+  {% if req_drv_sch_form.errors %}
+  <div class="mb-4 text-center text-red-600 text-sm">
+    {{ req_drv_sch_form.errors|capfirst }}
+  </div>
+  {% endif %}
+
+  <!-- Form -->
+  <form method="POST" class="space-y-5">
+    {% csrf_token %}
+
+    <!-- Name -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Name</label>
+      {{ req_drv_sch_form.name|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Location -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Location</label>
+      {{ req_drv_sch_form.location|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Email</label>
+      {{ req_drv_sch_form.email|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Contact Number -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Phone Number</label>
+      {{ req_drv_sch_form.contact_no|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Region -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Region</label>
+      {{ req_drv_sch_form.region|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Additional Notes -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Anything Else</label>
+      {{ req_drv_sch_form.anything_else|add_class:"w-full px-4 py-2 min-h-[80px] border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Enquiry -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Your Message</label>
+      {{ req_drv_sch_form.enquiry|add_class:"w-full px-4 py-2 min-h-[120px] border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Hidden Input -->
+    <input type="hidden" name="type" value="request_drv_sch">
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-200"
+    >
+      Submit Request
+    </button>
+  </form>
+</div>

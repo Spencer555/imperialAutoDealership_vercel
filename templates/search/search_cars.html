@@ -1,0 +1,84 @@
+{% extends 'layout/index.html'%}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="relative bg-cover bg-center h-80 flex items-center justify-center" style="background-image: url('{% static 'images/cars-banner.jpg' %}')">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 text-center text-white">
+        <h1 class="text-3xl md:text-4xl font-bold">Buy A Car Today At The Best Price Possible</h1>
+        <p class="mt-2 text-lg">Serving You Right — Nationwide Services Available</p>
+        
+        <!-- Search Bar -->
+        <form action="{% url 'search-cars' %}" method="GET" class="mt-6 flex justify-center">
+            <input type="search" name="q" placeholder="Search Cars"
+                   class="w-64 md:w-96 px-4 py-2 rounded-l-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   value="{{query}}">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition">
+                {% include "svgs/search.html" %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="container mx-auto px-4 py-8">
+    <h4 class="text-center text-xl font-semibold text-blue-700 mb-6">
+        ({{count}}) Result(s) For "{{query}}" Found
+    </h4>
+
+    <!-- Car Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        {% for car in car %}
+        <a href="{% url 'detail-car' car.slug car.id %}" class="block group">
+            <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-xl transition">
+                <img src="{{car.main_image.url}}" alt="{{car.makes_and_model}}" class="h-40 w-full object-cover group-hover:scale-105 transition">
+                <div class="p-3">
+                    <h6 class="font-semibold text-gray-800 truncate">{{car.makes_and_model|truncatechars:29}}</h6>
+                    <p class="text-sm text-gray-600 truncate">{{car.description|capfirst|truncatechars:50}}</p>
+                    <p class="text-sm text-blue-600 mt-1">Posted: {{car.created|date:"M d, Y"}}</p>
+                    <p class="text-sm text-blue-600">Price: &#8373;{{car.price}}</p>
+                    <p class="text-sm text-blue-600 truncate">Location: {{car.location|capfirst|truncatechars:20}}</p>
+                    <p class="text-sm text-blue-600">Condition: {{car.condition}}</p>
+                    <p class="text-sm text-blue-600">Contact: {{car.contact_no}}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="flex justify-center mt-8">
+    <nav class="inline-flex space-x-1">
+        {% if page_obj.has_previous %}
+        <a href="?q={{ query }}&page=1" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">First</a>
+        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Previous</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">First</span>
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Previous</span>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+            {% if i == page_obj.number %}
+            <span class="px-3 py-1 bg-blue-600 text-white rounded">{{ i }}</span>
+            {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+            <a href="?q={{ query }}&page={{ i }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">{{ i }}</a>
+            {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+            <span class="px-3 py-1 text-gray-500">...</span>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Next</a>
+        <a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Last</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Next</span>
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Last</span>
+        {% endif %}
+    </nav>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'layout/index.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-gray-900 py-16">
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+  <div class="relative z-10 max-w-4xl mx-auto text-center text-white px-4">
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-2">One Stop Shop For All Spares & Lubricants</h1>
+    <p class="text-lg">The Best Of The Very Best</p>
+    <p class="text-lg mb-6">Nationwide Delivery Available</p>
+
+    <!-- Search Form -->
+    <form action="{% url 'search-accessories' %}" method="GET" class="flex justify-center max-w-xl mx-auto gap-2">
+      <input
+        type="search"
+        name="q"
+        placeholder="Search Spares & Lubricants"
+        class="w-full px-4 py-2 rounded-md focus:ring-2 focus:ring-blue-500 border border-gray-300"
+      />
+      <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow">
+        {% include "svgs/search.html" %}
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- No Results -->
+{% if accessory.count == 0 %}
+<div class="max-w-4xl mx-auto my-10 text-center">
+  <h5 class="text-lg text-blue-700 font-semibold">Car Parts, Lubricants & Accessories To Be Uploaded Soon</h5>
+</div>
+{% endif %}
+
+<!-- Accessories Grid -->
+<div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+    {% for accessory in accessory %}
+    <a href="{% url 'detail-accessory' accessory.id accessory.slug %}" class="block group">
+      <div class="bg-white border border-gray-200 rounded-lg shadow hover:shadow-md transition overflow-hidden h-full">
+        <img
+          src="{{ accessory.main_image.url }}"
+          alt="{{ accessory.name }}"
+          class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+        <div class="p-3">
+          <h6 class="font-medium text-gray-800 mb-1 truncate">{{ accessory.name|capfirst|truncatechars:29 }}</h6>
+          <p class="text-sm text-gray-600 truncate">{{ accessory.description|capfirst|truncatechars:50 }}</p>
+          <p class="text-sm text-blue-700 mt-2">Posted: {{ accessory.created|date:"D M Y" }}</p>
+          <p class="text-sm text-blue-700">Price: &#8373;{{ accessory.price }}</p>
+          <p class="text-sm text-blue-700">Contact: {{ accessory.contact_no }}</p>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="my-10">
+  <nav class="flex justify-center">
+    <ul class="inline-flex -space-x-px text-sm">
+
+      {% if page_obj.has_previous %}
+      <li>
+        <a href="?page=1" class="px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700">First</a>
+      </li>
+      <li>
+        <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700">Previous</a>
+      </li>
+      {% else %}
+      <li><span class="px-3 py-2 text-gray-300 border border-gray-200 rounded-l-lg">First</span></li>
+      <li><span class="px-3 py-2 text-gray-300 border border-gray-200">Previous</span></li>
+      {% endif %}
+
+      {% for i in page_obj.paginator.page_range %}
+        {% if i == page_obj.number %}
+        <li>
+          <span class="px-3 py-2 text-white bg-blue-600 border border-blue-600">{{ i }}</span>
+        </li>
+        {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+        <li>
+          <a href="?page={{ i }}" class="px-3 py-2 leading-tight text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">{{ i }}</a>
+        </li>
+        {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+        <li><span class="px-3 py-2 text-gray-400">...</span></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li>
+        <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100">Next</a>
+      </li>
+      <li>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100">Last</a>
+      </li>
+      {% else %}
+      <li><span class="px-3 py-2 text-gray-300 border border-gray-200">Next</span></li>
+      <li><span class="px-3 py-2 text-gray-300 border border-gray-200 rounded-r-lg">Last</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endif %}
+
+{% endblock %}

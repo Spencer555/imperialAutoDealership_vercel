@@ -1,0 +1,86 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="container mx-auto px-4 py-12">
+  <!-- Title -->
+  <h1 class="text-center text-4xl font-bold text-blue-900 mb-10">
+    Sell Car Request Details
+  </h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <!-- Image Gallery -->
+    <div class="bg-white rounded-2xl shadow-lg p-4">
+      <!-- Carousel-like display -->
+      <div class="w-full h-80 bg-gray-100 rounded-xl overflow-hidden">
+        {% if sell_your_car.main_image %}
+          <img id="mainImage"
+               src="{{ sell_your_car.main_image.url }}"
+               alt="{{ sell_your_car.makes_and_model }}"
+               class="w-full h-full object-cover transition duration-300">
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Car Details -->
+    <div class="space-y-6">
+      <!-- Header Info -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-900">
+          {{ sell_your_car.year_manufactured }} {{ sell_your_car.makes_and_model }}
+          <span class="text-sm text-gray-500">({{ sell_your_car.title|capfirst }})</span>
+        </h2>
+        <p class="text-2xl font-semibold text-green-600 mt-2">
+          &#8373; {{ sell_your_car.price }}
+        </p>
+        <p class="text-gray-700 mt-3">{{ sell_your_car.description }}</p>
+        {% if sell_your_car.anything_u_want_to_tell_us %}
+          <p class="italic text-sm text-gray-500 mt-2">
+            Message: {{ sell_your_car.anything_u_want_to_tell_us }}
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- Car Information -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Car Information</h3>
+        <ul class="divide-y divide-gray-200 text-gray-700">
+          <li class="py-2"><span class="font-medium">Sender:</span> {{ sell_your_car.your_name }}</li>
+          <li class="py-2"><span class="font-medium">Region:</span> {{ sell_your_car.region }} | <span class="font-medium">Location:</span> {{ sell_your_car.location }} | <span class="font-medium">Contact:</span> {{ sell_your_car.contact }}</li>
+          <li class="py-2"><span class="font-medium">Condition:</span> {{ sell_your_car.condition }} | <span class="font-medium">Fuel:</span> {{ sell_your_car.fuel }} | <span class="font-medium">Steering:</span> {{ sell_your_car.steering }}</li>
+          <li class="py-2"><span class="font-medium">Mileage:</span> {{ sell_your_car.mileage }} Km</li>
+          <li class="py-2"><span class="font-medium">Transmission:</span> {{ sell_your_car.transmission }}</li>
+          <li class="py-2"><span class="font-medium">Color:</span> Exterior - {{ sell_your_car.color|capfirst }}, Interior - {{ sell_your_car.interior_color|capfirst }}</li>
+          <li class="py-2"><span class="font-medium">Registered:</span> {{ sell_your_car.registered }}</li>
+          <li class="py-2"><span class="font-medium">Accessories:</span> {{ sell_your_car.accessories }}</li>
+          <li class="py-2"><span class="font-medium">Posted:</span> {{ sell_your_car.created }}</li>
+          <li class="py-2"><span class="font-medium">Email:</span> {{ sell_your_car.email }}</li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-between items-center gap-4">
+        <form method="POST">
+          {% csrf_token %}
+          {% if sell_your_car.attended_to %}
+            <button type="submit"
+                    class="bg-yellow-600 hover:bg-yellow-700 text-white px-5 py-2 rounded-lg shadow-md transition">
+              Unattend
+            </button>
+          {% else %}
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow-md transition">
+              Attend To
+            </button>
+          {% endif %}
+        </form>
+
+        <a href="{% url 'delete-sell-your-car' sell_your_car.id sell_your_car.slug %}"
+           class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg shadow-md transition">
+          Delete
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

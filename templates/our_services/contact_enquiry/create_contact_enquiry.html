@@ -1,0 +1,56 @@
+{% load widget_tweaks %}
+
+<div class="max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-8 my-12 border border-gray-200">
+  <!-- Header -->
+  <div class="mb-6 text-center">
+    <h2 class="text-3xl font-bold text-gray-800">Contact Enquiry</h2>
+    <p class="text-gray-500 text-sm mt-1">We’ll get back to you as soon as possible.</p>
+  </div>
+
+  <!-- Error Message -->
+  {% if contact_form.errors %}
+  <div class="mb-4 text-center text-red-600 text-sm">
+    {{ contact_form.errors|capfirst }}
+  </div>
+  {% endif %}
+
+  <!-- Form -->
+  <form method="POST" class="space-y-5" action="{% url 'create-contact-enquiry' %}">
+    {% csrf_token %}
+
+    <!-- Name -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Name</label>
+      {{ contact_form.name|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Email</label>
+      {{ contact_form.email|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Phone Number</label>
+      {{ contact_form.contact|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+    </div>
+
+    <!-- Enquiry -->
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Your Message</label>
+      {{ contact_form.enquiry|add_class:"w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[120px]" }}
+    </div>
+
+    <!-- Hidden Type -->
+    <input type="hidden" name="type" value="contact_enquiry">
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="w-full py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-200"
+    >
+      Submit Enquiry
+    </button>
+  </form>
+</div>

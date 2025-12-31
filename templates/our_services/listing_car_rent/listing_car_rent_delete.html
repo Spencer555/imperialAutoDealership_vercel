@@ -1,0 +1,40 @@
+{% extends 'layout/index.html'%}
+{% block content %}
+
+<div class="flex items-center justify-center min-h-screen bg-gray-100 px-4">
+  <div class="bg-white shadow-xl rounded-2xl max-w-md w-full p-6">
+    
+    <!-- Title -->
+    <h2 class="text-xl font-bold text-center text-gray-800">
+      Delete {{ listing_car_rent.car|capfirst }}?
+    </h2>
+    
+    <!-- Subtitle -->
+    <p class="text-center text-gray-600 mt-2">
+      Are you sure you want to delete? <br>
+      <span class="font-medium text-red-600">This action is irreversible.</span>
+    </p>
+    
+    <!-- Buttons -->
+    <form method="POST" class="mt-6 space-y-4">
+      {% csrf_token %}
+      
+      <div class="flex justify-between gap-4">
+        <!-- Confirm Button -->
+        <button type="submit" 
+                class="w-1/2 bg-red-600 text-white py-2 rounded-xl hover:bg-red-700 transition font-medium">
+          Confirm
+        </button>
+        
+        <!-- Cancel Button -->
+        <a href="{% url 'detail-list-car-rental' listing_car_rent.id listing_car_rent.slug %}" 
+           class="w-1/2 bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700 transition font-medium">
+          Cancel
+        </a>
+      </div>
+    </form>
+    
+  </div>
+</div>
+
+{% endblock %}

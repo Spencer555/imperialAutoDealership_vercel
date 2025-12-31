@@ -1,0 +1,41 @@
+{% extends 'layout/index.html' %}
+
+{% block content %}
+<div class="max-w-xl mx-auto py-16 px-4">
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-red-600 py-4 text-center text-white text-lg font-semibold">
+      Delete {{ accessory.name|capfirst }}
+    </div>
+
+    <!-- Delete Confirmation Form -->
+    <form method="POST" class="p-6 space-y-6">
+      {% csrf_token %}
+
+      <!-- Warning Message -->
+      <p class="text-center text-gray-800 text-base">
+        Are you sure you want to delete <strong>{{ accessory.name|capfirst }}</strong>?
+      </p>
+      <p class="text-center text-sm text-red-600 font-medium">
+        This action cannot be undone.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <button
+          type="submit"
+          class="w-full sm:w-1/2 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md shadow text-sm font-medium"
+        >
+          Confirm
+        </button>
+        <a
+          href="{% url 'detail-accessory' accessory.id accessory.slug %}"
+          class="w-full sm:w-1/2 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-md shadow text-sm font-medium text-center"
+        >
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

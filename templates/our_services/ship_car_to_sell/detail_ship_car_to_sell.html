@@ -1,0 +1,96 @@
+{% extends 'layout/index.html' %} 
+{% block content %}
+
+<div class="container mx-auto px-4 py-12">
+  <!-- Title -->
+  <h1 class="text-center text-4xl font-bold text-blue-900 mb-10">
+    {{ ship_car_to_sell.makes_and_model|capfirst }} Details
+  </h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <!-- Image Gallery -->
+    <div class="bg-white rounded-2xl shadow-lg p-4">
+      <div class="w-full h-80 bg-gray-100 rounded-xl overflow-hidden">
+        <img 
+          id="mainImage" 
+          src="{{ ship_car_to_sell.main_image.url }}" 
+          alt="Main Car Image" 
+          class="w-full h-full object-cover transition duration-300"
+        >
+      </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-900">
+          {{ ship_car_to_sell.year_manufactured }} {{ ship_car_to_sell.makes_and_model }} 
+          <span class="text-sm text-gray-500">({{ ship_car_to_sell.title|capfirst }})</span>
+        </h2>
+        <p class="text-2xl font-semibold text-green-600 mt-2">
+          &#8373; {{ ship_car_to_sell.price }}
+        </p>
+        <p class="text-gray-700 mt-3">{{ ship_car_to_sell.description }}</p>
+        {% if ship_car_to_sell.anything_u_want_to_tell_us %}
+          <p class="italic text-sm text-gray-500 mt-2">
+            Note: {{ ship_car_to_sell.anything_u_want_to_tell_us }}
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- Car Information -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">Car Information</h3>
+        <ul class="divide-y divide-gray-200 text-gray-700">
+          <li class="py-2"><span class="font-medium">Sender:</span> {{ ship_car_to_sell.your_name }}</li>
+          <li class="py-2"><span class="font-medium">Email:</span> {{ ship_car_to_sell.email }}</li>
+          <li class="py-2"><span class="font-medium">Country:</span> {{ ship_car_to_sell.country }}</li>
+          <li class="py-2"><span class="font-medium">Location:</span> {{ ship_car_to_sell.location }} ({{ ship_car_to_sell.contact }})</li>
+          <li class="py-2"><span class="font-medium">Condition:</span> {{ ship_car_to_sell.condition }}</li>
+          <li class="py-2"><span class="font-medium">Fuel:</span> {{ ship_car_to_sell.fuel }}</li>
+          <li class="py-2"><span class="font-medium">Steering:</span> {{ ship_car_to_sell.steering }}</li>
+          <li class="py-2"><span class="font-medium">Mileage:</span> {{ ship_car_to_sell.mileage }} km</li>
+          <li class="py-2"><span class="font-medium">Transmission:</span> {{ ship_car_to_sell.transmission }}</li>
+          <li class="py-2"><span class="font-medium">Colors:</span> Exterior - {{ ship_car_to_sell.color|capfirst }}, Interior - {{ ship_car_to_sell.interior_color|capfirst }}</li>
+          <li class="py-2"><span class="font-medium">Registered:</span> {{ ship_car_to_sell.registered }}</li>
+          <li class="py-2"><span class="font-medium">Accessories:</span> {{ ship_car_to_sell.accessories }}</li>
+          <li class="py-2"><span class="font-medium">Posted:</span> {{ ship_car_to_sell.created }}</li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4">
+        <!-- Attend/Unattend button -->
+        <form method="POST" class="inline-block">
+          {% csrf_token %}
+          {% if ship_car_to_sell.attended_to %}
+            <button 
+              type="submit" 
+              class="bg-yellow-600 hover:bg-yellow-700 text-white px-5 py-2 rounded-lg shadow-md transition"
+            >
+              Unattend
+            </button>
+          {% else %}
+            <button 
+              type="submit" 
+              class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow-md transition"
+            >
+              Attend To
+            </button>
+          {% endif %}
+        </form>
+
+        <!-- Delete button (push to right) -->
+        <a 
+          href="{% url 'delete-ship-car-for-sell' ship_car_to_sell.id ship_car_to_sell.slug %}" 
+          class="ml-auto inline-block bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg shadow-md transition"
+        >
+          Delete
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

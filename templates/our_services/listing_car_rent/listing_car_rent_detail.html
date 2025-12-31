@@ -1,0 +1,144 @@
+{% extends 'layout/index.html'%}
+{% block content %}
+
+<div class="container mx-auto px-4 py-10">
+  <!-- Title -->
+  <h1 class="text-center text-3xl font-bold text-blue-900 mb-8">
+    {{ listing_car_rent.car|capfirst }} Rental Listing
+  </h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left: Image Carousel -->
+    <div class="lg:col-span-1 space-y-6">
+      <div class="relative w-full overflow-hidden rounded-xl shadow" id="car-carousel">
+        <!-- Slides -->
+        <div class="relative h-72">
+          <!-- Main Image -->
+          <div class="absolute inset-0 opacity-100 transition-opacity duration-700 carousel-slide">
+            <img src="{{ listing_car_rent.main_image.url }}" alt="{{ listing_car_rent.car }}"
+                 class="w-full h-72 object-cover rounded-xl">
+          </div>
+
+          {% if listing_car_rent.image_1 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ listing_car_rent.image_1.url }}" class="w-full h-72 object-cover rounded-xl">
+          </div>
+          {% endif %}
+
+          {% if listing_car_rent.image_2 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ listing_car_rent.image_2.url }}" class="w-full h-72 object-cover rounded-xl">
+          </div>
+          {% endif %}
+
+          {% if listing_car_rent.image_3 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ listing_car_rent.image_3.url }}" class="w-full h-72 object-cover rounded-xl">
+          </div>
+          {% endif %}
+
+          {% if listing_car_rent.image_4 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ listing_car_rent.image_4.url }}" class="w-full h-72 object-cover rounded-xl">
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Controls -->
+        <button onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">
+          ‹
+        </button>
+        <button onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">
+          ›
+        </button>
+
+        <!-- Download Button -->
+        <a id="download-btn"
+           href="{{ listing_car_rent.main_image.url }}"
+           download
+           class="absolute bottom-2 right-2 bg-white text-blue-600 p-2 rounded-full shadow hover:bg-gray-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Car Info -->
+    <div class="lg:col-span-2">
+      <p class="text-xl font-semibold text-green-600 mb-2">
+        &#8373; {{ listing_car_rent.rate }} / {{ listing_car_rent.per }}
+      </p>
+      <p class="mb-3 text-gray-700">{{ listing_car_rent.description }}</p>
+      <p class="mb-6 text-gray-600 italic">Message: {{ listing_car_rent.anything_u_want_to_tell_us }}</p>
+
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li><span class="font-semibold">Sender:</span> {{ listing_car_rent.your_name }}</li>
+        <li><span class="font-semibold">Region:</span> {{ listing_car_rent.region }}, 
+            <span class="font-semibold">Location:</span> {{ listing_car_rent.location }}, 
+            <span class="font-semibold">Contact:</span> {{ listing_car_rent.contact_no }}</li>
+        <li><span class="font-semibold">Color:</span> Exterior - {{ listing_car_rent.color|capfirst }}, 
+            Interior - {{ listing_car_rent.interior_color|capfirst }}</li>
+        <li><span class="font-semibold">Accessories:</span> {{ listing_car_rent.accessories }}</li>
+        <li><span class="font-semibold">Posted:</span> {{ listing_car_rent.created|date:"D M Y" }}</li>
+        <li><span class="font-semibold">Email:</span> {{ listing_car_rent.email }}</li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4 mt-6">
+        <form method="POST">
+          {% csrf_token %}
+          {% if listing_car_rent.approved %}
+          <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">
+            Unapprove
+          </button>
+          {% else %}
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+            Approve
+          </button>
+          {% endif %}
+        </form>
+        <a href="{% url 'delete-list-car-rental' listing_car_rent.id listing_car_rent.slug %}"
+           class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+          Delete
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll("#car-carousel .carousel-slide");
+  const downloadBtn = document.getElementById("download-btn");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.style.opacity = (i === index) ? "1" : "0";
+    });
+    currentSlide = index;
+
+    // update download button href with current image src
+    const img = slides[currentSlide].querySelector("img");
+    if (img) {
+      downloadBtn.href = img.src;
+    }
+  }
+
+  function nextSlide() {
+    let next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+
+  function prevSlide() {
+    let prev = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prev);
+  }
+
+  // Initialize first slide
+  showSlide(0);
+</script>
+
+{% endblock %}

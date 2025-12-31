@@ -1,0 +1,44 @@
+{% extends 'layout/index.html'%} {% block content %}
+<div class="container my-5">
+    <h1 class="text-center nice-blue">Driving School Req</h1>
+
+    <div class="row my-4">
+
+        <div class="col-md-8 nice-blue mx-auto">
+
+            <p>{{drv_sch.services_offered}}</p>
+            <ul class="list-group mb-4 ">
+
+                <small class="list-group-item nice-blue">Sender: {{drv_sch.name}}</small>
+
+                <small class="list-group-item nice-blue">Sch Name: {{drv_sch.driving_sch_name}}</small>
+
+                <small class="list-group-item nice-blue">Region: {{drv_sch.region}}, Location:  {{drv_sch.location}}, Contact:  {{drv_sch.contact_no}}</small>
+
+
+
+                <small class="list-group-item nice-blue">Posted: {{drv_sch.created}}</small>
+                <small class="list-group-item nice-blue">Email: {{drv_sch.email}}</small>
+            </ul>
+
+
+            <div class="card-body d-flex justify-content-between">
+                <form method="POST">
+                    {% csrf_token %} {% if drv_sch.approved %}
+                    <button type="submit" class="card-link btn btn-sm text-white navbar-bgc">Unapprove</button> {% else %}
+                    <button type="submit" class="card-link btn btn-sm text-white navbar-bgc">Approve</button> {% endif %}
+
+
+                </form>
+                <a href={% url 'delete-list-drv-sch' drv_sch.id drv_sch.slug %} class="card-link  btn btn-sm text-white btn-logout">Delete</a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</html>
+
+{% endblock %}

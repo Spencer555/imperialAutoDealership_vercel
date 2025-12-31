@@ -1,0 +1,36 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="max-w-xl mx-auto my-12 bg-white shadow-lg border border-gray-200 rounded-xl p-8">
+  <!-- Header -->
+  <div class="text-center mb-6">
+    <h2 class="text-2xl font-bold text-red-600">Delete {{ req_drv_sch.name|capfirst }}?</h2>
+    <p class="text-gray-600 mt-2">This action cannot be undone.</p>
+  </div>
+
+  <!-- Confirmation Message -->
+  <div class="text-center mb-8">
+    <h4 class="text-lg font-semibold text-gray-700 mb-2">Are you sure you want to delete?</h4>
+    <p class="text-sm text-gray-500">This will permanently remove the request from the system.</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <form method="POST" class="flex justify-between gap-4">
+    {% csrf_token %}
+    <button
+      type="submit"
+      class="w-1/2 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded shadow"
+    >
+      Confirm
+    </button>
+
+    <a
+      href="{% url 'detail-req-drv-sch' req_drv_sch.id req_drv_sch.slug %}"
+      class="w-1/2 py-2 text-center bg-gray-300 hover:bg-gray-400 text-gray-800 text-sm font-semibold rounded shadow"
+    >
+      Cancel
+    </a>
+  </form>
+</div>
+
+{% endblock %}

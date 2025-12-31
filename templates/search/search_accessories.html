@@ -1,0 +1,82 @@
+{% extends 'layout/index.html'%}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="relative bg-cover bg-center h-80 flex items-center justify-center" style="background-image: url('{% static 'images/accessories-banner.jpg' %}')">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 text-center text-white">
+        <h1 class="text-3xl md:text-4xl font-bold">One Stop Shop For All Spares & Lubricants</h1>
+        <p class="mt-2 text-lg">The Best Of The Very Best — Nationwide Delivery Available</p>
+        
+        <!-- Search Bar -->
+        <form action="{% url 'search-accessories' %}" method="GET" class="mt-6 flex justify-center">
+            <input type="search" name="q" placeholder="Search Spares & Lubricants"
+                   class="w-64 md:w-96 px-4 py-2 rounded-l-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   value="{{query}}">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition">
+                {% include "svgs/search.html" %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="container mx-auto px-4 py-8">
+    <h4 class="text-center text-xl font-semibold text-blue-700 mb-6">
+        ({{count}}) Result(s) For "{{query}}" Found
+    </h4>
+
+    <!-- Accessories Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        {% for accessory in accessory %}
+        <a href="{% url 'detail-accessory' accessory.id accessory.slug %}" class="block group">
+            <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-xl transition">
+                <img src="{{accessory.main_image.url}}" alt="{{accessory.name}}" class="h-40 w-full object-cover group-hover:scale-105 transition">
+                <div class="p-3">
+                    <h6 class="font-semibold text-gray-800 truncate">{{accessory.name|capfirst|truncatechars:29}}</h6>
+                    <p class="text-sm text-gray-600 truncate">{{accessory.description|capfirst|truncatechars:50}}</p>
+                    <p class="text-sm text-blue-600 mt-1">Posted: {{accessory.created|date:"M d, Y"}}</p>
+                    <p class="text-sm text-blue-600">Price: &#8373;{{accessory.price}}</p>
+                    <p class="text-sm text-blue-600">Contact: {{accessory.contact_no}}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="flex justify-center mt-8">
+    <nav class="inline-flex space-x-1">
+        {% if page_obj.has_previous %}
+        <a href="?q={{ query }}&page=1" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">First</a>
+        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Previous</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">First</span>
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Previous</span>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+            {% if i == page_obj.number %}
+            <span class="px-3 py-1 bg-blue-600 text-white rounded">{{ i }}</span>
+            {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+            <a href="?q={{ query }}&page={{ i }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">{{ i }}</a>
+            {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+            <span class="px-3 py-1 text-gray-500">...</span>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Next</a>
+        <a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Last</a>
+        {% else %}
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Next</span>
+        <span class="px-3 py-1 bg-gray-100 rounded text-gray-400">Last</span>
+        {% endif %}
+    </nav>
+</div>
+{% endif %}
+
+{% endblock %}

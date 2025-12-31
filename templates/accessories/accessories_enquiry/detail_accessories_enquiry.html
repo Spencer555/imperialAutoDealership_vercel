@@ -1,0 +1,58 @@
+{% extends 'layout/index.html' %}
+
+{% block content %}
+<h4 class="text-center text-xl font-semibold text-blue-700 mt-10">Accessories Enquiry Details</h4>
+
+<div class="max-w-xl mx-auto my-10">
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+
+    <!-- Accessory Name -->
+    <div class="px-6 py-4 border-b">
+      <h6 class="text-center text-blue-700 font-semibold text-lg">
+        {{ acc_enquiry.accessory.name|upper }}
+      </h6>
+    </div>
+
+    <!-- Info List -->
+    <ul class="divide-y">
+      <li class="px-6 py-2 text-sm text-blue-700"><strong>Sender:</strong> {{ acc_enquiry.name|capfirst }}</li>
+      <li class="px-6 py-2 text-sm text-blue-700"><strong>Sent:</strong> {{ acc_enquiry.created }}</li>
+      <li class="px-6 py-2 text-sm text-blue-700"><strong>Contact:</strong> {{ acc_enquiry.contact_no }}</li>
+      <li class="px-6 py-2 text-sm text-blue-700"><strong>Email:</strong> {{ acc_enquiry.email }}</li>
+    </ul>
+
+    <!-- Accordion -->
+    <div class="px-6 py-4">
+      <div class="border rounded-md">
+        <input type="checkbox" id="message-toggle" class="peer hidden" checked>
+        <label for="message-toggle" class="block bg-blue-100 text-blue-700 font-medium cursor-pointer px-4 py-2 rounded-t">
+          Message
+        </label>
+        <div class="px-4 py-3 bg-white text-gray-700 hidden peer-checked:block border-t">
+          {{ acc_enquiry.message }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="px-6 py-4 flex justify-between items-center border-t bg-gray-50">
+      <form method="POST">
+        {% csrf_token %}
+        {% if acc_enquiry.attended_to %}
+        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white text-sm py-2 px-4 rounded shadow">
+          Unattend To
+        </button>
+        {% else %}
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm py-2 px-4 rounded shadow">
+          Attend To
+        </button>
+        {% endif %}
+      </form>
+      <a href="{% url 'delete-accessory-enquiry' acc_enquiry.id acc_enquiry.slug %}"
+         class="bg-red-600 hover:bg-red-700 text-white text-sm py-2 px-4 rounded shadow">
+        Delete
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'layout/index.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="relative bg-cover bg-center h-[400px] mb-12" style="background-image: url({% static 'assets/3services.jpg' %});">
+  <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+  <div class="relative z-10 flex items-center justify-center h-full text-center">
+    <div>
+      <h1 class="text-white text-4xl font-bold mb-2">Our Services</h1>
+      <p class="text-white text-lg">The Amazing Services We Offer</p>
+    </div>
+  </div>
+</div>
+
+<!-- Services List -->
+<div class="max-w-3xl mx-auto px-4 text-center">
+  <h2 class="text-2xl font-semibold text-blue-700 mb-4">The Various Services We Offer</h2>
+  <ol class="text-blue-800 text-left space-y-2 list-decimal list-inside">
+    <li>Vehicle Sales & Marketing</li>
+    <li>Vehicle Shipping & Clearing</li>
+    <li>Vehicle Rentals</li>
+    <li>Sale Of Car Spare Parts, Lubricants & Accessories</li>
+    <li>Vehicle Registration</li>
+    <li>License (New, Upgrade, Replacement)</li>
+    <li>Driver Training</li>
+    <li>And Many More</li>
+  </ol>
+</div>
+
+<!-- Tabs Section -->
+<div class="max-w-5xl mx-auto px-4 mt-12">
+  <!-- Tabs Component -->
+  <div x-data="{ tab: 'contact' }">
+    <!-- Tab Buttons -->
+    <div class="flex flex-wrap gap-2 justify-center mb-6">
+      <button @click="tab = 'contact'" :class="{ 'bg-blue-700 text-white': tab === 'contact' }"
+              class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+        Contact Enquiry
+      </button>
+      <button @click="tab = 'driving'" :class="{ 'bg-blue-700 text-white': tab === 'driving' }"
+              class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+        Request Driving School
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div>
+      <div x-show="tab === 'contact'" class="transition">
+        {% include 'our_services/contact_enquiry/create_contact_enquiry.html' %}
+      </div>
+      <div x-show="tab === 'driving'" class="transition">
+        {% include 'our_services/req_driving_sch/req_drv_sch_create.html' %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sell Car / Ship Car Tabs -->
+<div class="max-w-5xl mx-auto px-4 mt-12" x-data="{ tab: 'sell' }">
+  <div class="flex flex-wrap gap-2 justify-center mb-6">
+    <button @click="tab = 'sell'" :class="{ 'bg-blue-700 text-white': tab === 'sell' }"
+            class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+      Sell Your Car
+    </button>
+    <button @click="tab = 'ship'" :class="{ 'bg-blue-700 text-white': tab === 'ship' }"
+            class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+      Ship Car to Sell
+    </button>
+  </div>
+
+  <div>
+    <div x-show="tab === 'sell'">
+      {% include 'our_services/sell_your_car/create_sell_your_car.html' %}
+    </div>
+    <div x-show="tab === 'ship'">
+      {% include 'our_services/ship_car_to_sell/create_ship_car_to_sell.html' %}
+    </div>
+  </div>
+</div>
+
+<!-- Listing Tabs -->
+<div class="max-w-5xl mx-auto px-4 mt-12" x-data="{ tab: 'accessory' }">
+  <div class="flex flex-wrap gap-2 justify-center mb-6">
+    <button @click="tab = 'accessory'" :class="{ 'bg-blue-700 text-white': tab === 'accessory' }"
+            class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+      List Accessory
+    </button>
+    <button @click="tab = 'rent'" :class="{ 'bg-blue-700 text-white': tab === 'rent' }"
+            class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+      List Car for Rent
+    </button>
+    <button @click="tab = 'school'" :class="{ 'bg-blue-700 text-white': tab === 'school' }"
+            class="px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-100 transition">
+      List Driving School
+    </button>
+  </div>
+
+  <div>
+    <div x-show="tab === 'accessory'">
+      {% include 'our_services/list_accessory/create_listing_accessory.html' %}
+    </div>
+    <div x-show="tab === 'rent'">
+      {% include 'our_services/listing_car_rent/create_car_rental_listing.html' %}
+    </div>
+    <div x-show="tab === 'school'">
+      {% include 'our_services/driving_sch/create_drv_sch_listing.html' %}
+    </div>
+  </div>
+</div>
+
+<!-- Alpine.js for Tabs -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+{% endblock %}

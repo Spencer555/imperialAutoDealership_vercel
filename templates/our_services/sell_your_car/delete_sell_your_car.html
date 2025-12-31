@@ -1,0 +1,33 @@
+{% extends 'layout/index.html'%}
+{% block content %}
+<div class="max-w-lg mx-auto px-6 py-12">
+  <div class="bg-white shadow-lg rounded-2xl p-8 text-center border border-gray-200">
+    <!-- Header -->
+    <h2 class="text-2xl font-bold text-red-600 mb-4">
+      Delete {{ sell_your_car.car_name|capfirst }}?
+    </h2>
+    <p class="text-gray-700 mb-2">Are you sure you want to delete this car?</p>
+    <p class="text-sm text-gray-500 mb-8">⚠️ This action cannot be undone.</p>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-6">
+      <form method="POST">
+        {% csrf_token %}
+        <button 
+          type="submit" 
+          class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg shadow-md transition"
+        >
+          Confirm
+        </button>
+      </form>
+
+      <a 
+        href="{% url 'detail-sell-your-car' sell_your_car.id sell_your_car.slug %}" 
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow-md transition"
+      >
+        Cancel
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

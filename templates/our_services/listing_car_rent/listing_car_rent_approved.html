@@ -1,0 +1,100 @@
+{% extends 'layout/index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mx-auto px-4 py-12">
+  <!-- Title -->
+  <h1 class="text-center text-3xl font-bold text-blue-900 mb-8">
+    ({{ count }}) Approved Car Rentals Listing
+  </h1>
+
+  <!-- Search Bar -->
+  <form 
+    action="{% url 'search-list-approved-car-rental' %}" 
+    method="GET" 
+    class="flex justify-center max-w-2xl mx-auto mb-10"
+  >
+    <input 
+      type="search" 
+      name="q" 
+      placeholder="Search Car Rentals" 
+      class="w-full border border-gray-300 rounded-l-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+    >
+    <button 
+      type="submit" 
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-r-lg transition"
+    >
+      {% include "svgs/search.html" %}
+    </button>
+  </form>
+
+  <!-- Car Rental Listings -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+    {% for car in listing_car_rent %}
+      <a href="{% url 'detail-list-car-rental' car.id car.slug %}" class="block group">
+        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
+          <img 
+            src="{{ car.main_image.url }}" 
+            alt="{{ car.name }}" 
+            class="w-full h-40 object-cover group-hover:scale-105 transition"
+          >
+          <div class="p-4 space-y-1">
+            <h3 class="text-sm font-semibold text-gray-900">
+              {{ car.car|capfirst|truncatechars:29 }}
+            </h3>
+            <p class="text-xs text-gray-600">📅 {{ car.created|date:"D M Y" }}</p>
+            <p class="text-xs text-gray-700">💰 Rate: &#8373;{{ car.rate }} / {{ car.per }}</p>
+            <p class="text-xs text-gray-700">📍 {{ car.location|capfirst|truncatechars:20 }}, {{ car.region }}</p>
+            <p class="text-xs text-gray-700">📞 {{ car.contact_no }}</p>
+            <p class="text-xs text-gray-700">✉️ {{ car.email }}</p>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  <div class="mt-10">
+    {% if is_paginated and page_obj.has_other_pages %}
+      <nav class="flex justify-center">
+        <ul class="inline-flex items-center -space-x-px">
+          {% if page_obj.has_previous %}
+            <li>
+              <a href="?page=1" class="px-3 py-1 border rounded-l-lg bg-gray-100 hover:bg-gray-200">First</a>
+            </li>
+            <li>
+              <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1 border bg-gray-100 hover:bg-gray-200">Previous</a>
+            </li>
+          {% else %}
+            <li><span class="px-3 py-1 border rounded-l-lg bg-gray-50 text-gray-400">First</span></li>
+            <li><span class="px-3 py-1 border bg-gray-50 text-gray-400">Previous</span></li>
+          {% endif %}
+
+          {% for i in page_obj.paginator.page_range %}
+            {% if i == page_obj.number %}
+              <li><span class="px-3 py-1 border bg-blue-600 text-white">{{ i }}</span></li>
+            {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+              <li><a href="?page={{ i }}" class="px-3 py-1 border bg-gray-100 hover:bg-gray-200">{{ i }}</a></li>
+            {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+              <li><span class="px-3 py-1 border bg-gray-50">...</span></li>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <li>
+              <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1 border bg-gray-100 hover:bg-gray-200">Next</a>
+            </li>
+            <li>
+              <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-1 border rounded-r-lg bg-gray-100 hover:bg-gray-200">Last</a>
+            </li>
+          {% else %}
+            <li><span class="px-3 py-1 border bg-gray-50 text-gray-400">Next</span></li>
+            <li><span class="px-3 py-1 border rounded-r-lg bg-gray-50 text-gray-400">Last</span></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

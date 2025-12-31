@@ -1,0 +1,30 @@
+{% extends 'layout/index.html'%} {% block content %}
+<div class="max-w-xl mx-auto py-16 px-4">
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <div class="bg-red-600 py-4 text-center text-white text-lg font-semibold">
+      Delete {{ acc_enquiry.accessory.name|capfirst }}
+    </div>
+
+    <form method="POST" class="p-6 space-y-5">
+      {% csrf_token %}
+
+      <p class="text-center text-gray-700 text-base">
+        Are you sure you want to delete <strong>{{ acc_enquiry.accessory.name|capfirst }}</strong>?
+      </p>
+
+      <p class="text-center text-sm text-red-500 font-medium">
+        This action is irreversible.
+      </p>
+
+      <div class="flex justify-between">
+        <button type="submit" class="w-1/3 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md shadow text-sm font-medium">
+          Confirm
+        </button>
+        <a href="{% url 'detail-accessory-enquiry' acc_enquiry.id acc_enquiry.slug %}" class="w-1/3 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-md shadow text-sm font-medium text-center">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

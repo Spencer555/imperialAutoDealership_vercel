@@ -1,0 +1,127 @@
+{% extends 'layout/index.html'%}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4 py-10">
+  <!-- Title -->
+  <h1 class="text-3xl font-extrabold text-center text-blue-700 mb-10">
+    Rent Car {{ car_rental.car|capfirst }}
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- Left Column (Images + Upload) -->
+    <div class="space-y-6">
+      <!-- Carousel -->
+      {% include 'our_services/car_rental/car_rental_image.html'%}
+
+   {% if user.is_staff or user.is_superuser %}
+<!-- Upload Image Form -->
+<form method="POST" enctype="multipart/form-data" class="bg-white shadow rounded-xl p-4 space-y-4">
+  {% csrf_token %}
+  
+  <!-- File input full width -->
+  <input type="file" name="image" required accept="image/*" 
+         class="w-full text-sm border border-gray-300 rounded-lg p-2">
+  
+  <input type="hidden" name="type" value="rental_image">
+  
+  <!-- Button full width -->
+  <button type="submit" 
+    class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-md transition">
+    Add Image
+  </button>
+</form>
+{% endif %}
+
+    </div>
+
+    <!-- Right Column (Car Info + Enquiry Form) -->
+    <div class="md:col-span-2 space-y-8">
+      <!-- Car Info -->
+      <div class="bg-white shadow rounded-2xl overflow-hidden">
+        <div class="p-6 border-b">
+          <h2 class="text-2xl font-semibold text-center text-gray-800">
+            Car Information
+          </h2>
+        </div>
+        <ul class="divide-y">
+          <li class="px-6 py-4 text-gray-700">
+            <strong class="text-blue-700">Car:</strong> {{ car_rental.car|capfirst }}
+          </li>
+          <li class="px-6 py-4 text-gray-700">
+            <strong class="text-blue-700">Rate:</strong> &#8373;{{ car_rental.rate }} {{ car_rental.per }}
+          </li>
+          <li class="px-6 py-4 text-gray-700">
+            <strong class="text-blue-700">Location:</strong> {{ car_rental.region }}, {{ car_rental.location|capfirst }}
+          </li>
+          <li class="px-6 py-4 text-gray-700">
+            <strong class="text-blue-700">Contact:</strong> {{ car_rental.contact_no }}
+          </li>
+          <li class="px-6 py-4 text-gray-700">
+            <strong class="text-blue-700">Colors:</strong> Interior - {{ car_rental.interior_color|capfirst }}, Exterior - {{ car_rental.color|capfirst }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="bg-white shadow rounded-2xl overflow-hidden">
+        <div class="p-6 border-b text-center">
+          <h3 class="text-xl font-semibold text-gray-800">Rent Car Enquiry</h3>
+        </div>
+
+        {% if errors %}
+        <p class="text-center text-red-600 mt-2 text-sm">{{ errors|capfirst }}</p>
+        {% endif %}
+
+        <form method="POST" class="p-6 space-y-4">
+          {% csrf_token %}
+
+          <div>
+            {{ rent_car_form.name|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500" }}
+          </div>
+
+          <div>
+            {{ rent_car_form.contact|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500" }}
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-blue-700 mb-1">Region</label>
+            {{ rent_car_form.region|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500" }}
+          </div>
+
+          <div>
+            {{ rent_car_form.email|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500" }}
+          </div>
+
+          <div>
+            {{ rent_car_form.location|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500" }}
+          </div>
+
+          <input type="hidden" name="type" value="rent_enquiry">
+
+          <button type="submit" 
+            class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-md transition">
+            Submit
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Controls -->
+      {% if user.is_staff or user.is_superuser %}
+      <div class="flex justify-between">
+        <a href="{% url 'update-car-rental' car_rental.slug car_rental.id %}" 
+           class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow transition">
+          Update
+        </a>
+        <a href="{% url 'delete-car-rental' car_rental.slug car_rental.id %}" 
+           class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow transition">
+          Delete
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

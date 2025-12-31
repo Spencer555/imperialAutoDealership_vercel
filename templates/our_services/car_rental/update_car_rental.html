@@ -1,0 +1,82 @@
+{% extends 'layout/index.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-10">
+  <div class="bg-white shadow-lg rounded-2xl p-8">
+    <h2 class="text-2xl font-bold text-center text-blue-700 mb-6">Update Car Rental</h2>
+
+    <small class="text-red-500 text-center block mb-4">
+      {{ form.errors|capfirst }}
+    </small>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
+      {% csrf_token %}
+
+      <!-- Car -->
+      <div>
+        {{ form.car|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Contact -->
+      <div>
+        {{ form.contact_no|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Rate + Per -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {{ form.rate|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+        {{ form.per|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Region + Location -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-medium">Region</label>
+          {{ form.region|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+        </div>
+        <div>
+          <label class="text-sm font-medium">Location</label>
+          {{ form.location|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+        </div>
+      </div>
+
+      <!-- Color + Interior -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {{ form.color|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+        {{ form.interior_color|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Accessories -->
+      <div>
+        {{ form.accessories|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Description -->
+      <div>
+        {{ form.description|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Image -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Main Image</label>
+        {{ form.main_image|add_class:"w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      {{ form.user }}
+
+      <!-- Submit -->
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+        Update Car Rental
+      </button>
+    </form>
+  </div>
+
+  <div class="mt-4 text-center">
+    <a href="{% url 'detail-car-rental' car_rental.slug car_rental.id %}" 
+       class="inline-block bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg shadow">
+      Back To Car Rental
+    </a>
+  </div>
+</div>
+{% endblock %}

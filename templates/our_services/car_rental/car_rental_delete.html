@@ -1,0 +1,45 @@
+{% extends 'layout/index.html'%}
+{% block content %}
+
+<div class="max-w-2xl mx-auto px-4 py-10">
+  <!-- Page Title -->
+  <h1 class="text-3xl font-bold text-center text-red-600 mb-8">
+    Delete Car Rental
+  </h1>
+
+  <!-- Card -->
+  <div class="bg-white shadow-md rounded-2xl overflow-hidden border">
+    <!-- Header -->
+    <div class="p-6 border-b text-center">
+      <h2 class="text-xl font-semibold text-gray-800">
+        {{ car_rental.car|capfirst }}
+      </h2>
+    </div>
+
+    <!-- Message -->
+    <div class="p-6 text-center space-y-3">
+      <p class="text-lg text-gray-700">
+        Are you sure you want to delete 
+        <span class="font-semibold text-red-600">{{ car_rental.car|capfirst }}</span>?
+      </p>
+      <p class="text-sm text-gray-500">⚠️ This action is irreversible.</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between p-6 bg-gray-50">
+      <form method="POST" class="w-full flex justify-between">
+        {% csrf_token %}
+        <button type="submit" 
+          class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg shadow w-1/2 mr-2">
+          Confirm
+        </button>
+        <a href="{% url 'detail-car-rental' car_rental.slug car_rental.id %}" 
+           class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow w-1/2 ml-2 text-center">
+          Cancel
+        </a>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

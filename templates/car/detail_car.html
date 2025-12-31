@@ -1,0 +1,132 @@
+{% extends 'layout/index.html'%} {% block content %}
+
+<div class="container mx-auto px-4 py-10">
+  <h1 class="text-center text-3xl font-semibold text-blue-800 mb-8">
+    {{car.makes_and_model|capfirst}} Details
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <div class="relative">
+        
+      {% include 'car\car_image.html' %}
+       
+      </div>
+      {% if user.is_staff or user.is_superuser %}
+      <form
+        class="mt-4 flex flex-col gap-2"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        {% csrf_token %}
+        <input
+          type="file"
+          required
+          accept="image/*"
+          class="border rounded p-2"
+          name="image"
+        />
+        <input type="hidden" value="car_image" name="type" />
+        <button
+          class="bg-blue-700 hover:bg-blue-800 text-white py-2 px-4 rounded"
+          type="submit"
+        >
+          Add Image
+        </button>
+      </form>
+      {% endif %}
+    </div>
+
+    <div class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-bold">
+          {{car.year_manufactured}} {{car.makes_and_model}} -
+          ({{car.title|capfirst}})
+        </h2>
+        <p class="text-lg font-semibold text-green-600">
+          &#8373; {{car.price}}
+        </p>
+        <p class="text-gray-700">{{car.description}}</p>
+      </div>
+
+      <ul class="bg-white shadow rounded-lg divide-y divide-gray-200">
+        <li class="px-4 py-2">
+          Location: {{car.region}}, {{car.location}} ({{car.contact_no}})
+        </li>
+        <li class="px-4 py-2">
+          Condition: {{car.condition}}, Fuel: {{car.fuel}}, Steering:
+          {{car.steering}}
+        </li>
+        <li class="px-4 py-2">Mileage: {{car.mileage}} Km</li>
+        <li class="px-4 py-2">Transmission: {{car.transmission}}</li>
+        <li class="px-4 py-2">
+          Color: Exterior - {{car.color|capfirst}}, Interior -
+          {{car.interior_color|capfirst}}
+        </li>
+        <li class="px-4 py-2">Registered: {{car.registered}}</li>
+        <li class="px-4 py-2">Accessories: {{car.accessories}}</li>
+        <li class="px-4 py-2">Posted: {{car.created}}</li>
+      </ul>
+
+      <form method="POST" class="mt-6 bg-gray-50 p-4 rounded-lg shadow">
+        {% csrf_token %}
+        <h3 class="text-lg font-semibold text-center mb-4">Make Enquiry</h3>
+        <div class="text-red-600 text-center mb-2">
+          {{form.errors|capfirst}}
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <input
+            required
+            type="text"
+            class="p-2 border rounded"
+            name="name"
+            placeholder="Full Name"
+          />
+          <input
+            required
+            type="text"
+            class="p-2 border rounded"
+            name="contact_no"
+            placeholder="Contact"
+          />
+          <textarea
+            required
+            class="p-2 border rounded"
+            name="message"
+            placeholder="Message"
+          ></textarea>
+          <input
+            required
+            type="email"
+            class="p-2 border rounded"
+            name="email"
+            placeholder="Email"
+          />
+          <input type="hidden" name="type" value="car_enquiry" />
+          <button
+            class="w-full bg-blue-700 hover:bg-blue-800 text-white py-2 px-4 rounded"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+
+      {% if user.is_staff or user.is_superuser %}
+      <div class="flex justify-between mt-6">
+        <a
+          href="{% url 'update-car' car.slug car.id %}"
+          class="bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700"
+          >Update</a
+        >
+        <a
+          href="{% url 'delete-car' car.slug car.id %}"
+          class="bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700"
+          >Delete</a
+        >
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

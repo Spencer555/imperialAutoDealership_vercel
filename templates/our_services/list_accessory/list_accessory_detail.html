@@ -1,0 +1,121 @@
+{% extends 'layout/index.html'%}
+{% block content %}
+
+<div class="container mx-auto px-4 py-10">
+  <!-- Title -->
+  <h1 class="text-center text-3xl font-bold text-blue-900 mb-8">
+    {{ list_acc.name|capfirst }} Accessory Listing
+  </h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left: Image Carousel -->
+    <div class="lg:col-span-1 space-y-6">
+      <div class="relative w-full overflow-hidden rounded-xl shadow" id="accessory-carousel">
+        <div class="relative h-72">
+          <!-- Main Image -->
+          <div class="absolute inset-0 opacity-100 transition-opacity duration-700 carousel-slide">
+            <img src="{{ list_acc.main_image.url }}" alt="{{ list_acc.name }}"
+                 class="w-full h-72 object-cover rounded-xl">
+            <a href="{{ list_acc.main_image.url }}" download
+               class="absolute bottom-2 right-2 p-2 bg-white rounded-full text-black">
+               {% include "svgs/download.html" %}
+            </a>
+          </div>
+
+          {% if list_acc.image_1 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ list_acc.image_1.url }}" class="w-full h-72 object-cover rounded-xl">
+            <a href="{{ list_acc.image_1.url }}" download
+               class="absolute bottom-2 right-2 p-2 bg-white rounded-full text-black">
+               {% include "svgs/download.html" %}
+            </a>
+          </div>
+          {% endif %}
+
+          {% if list_acc.image_2 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ list_acc.image_2.url }}" class="w-full h-72 object-cover rounded-xl">
+            <a href="{{ list_acc.image_2.url }}" download
+               class="absolute bottom-2 right-2 p-2 bg-white rounded-full text-black">
+               {% include "svgs/download.html" %}
+            </a>
+          </div>
+          {% endif %}
+
+          {% if list_acc.image_3 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ list_acc.image_3.url }}" class="w-full h-72 object-cover rounded-xl">
+            <a href="{{ list_acc.image_3.url }}" download
+               class="absolute bottom-2 right-2 p-2 bg-white rounded-full text-black">
+               {% include "svgs/download.html" %}
+            </a>
+          </div>
+          {% endif %}
+
+          {% if list_acc.image_4 %}
+          <div class="absolute inset-0 opacity-0 transition-opacity duration-700 carousel-slide">
+            <img src="{{ list_acc.image_4.url }}" class="w-full h-72 object-cover rounded-xl">
+            <a href="{{ list_acc.image_4.url }}" download
+               class="absolute bottom-2 right-2 p-2 bg-white rounded-full text-black">
+               {% include "svgs/download.html" %}
+            </a>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Carousel Controls -->
+        <button onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">‹</button>
+        <button onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-gray-800 bg-opacity-50 text-white p-2 rounded-full">›</button>
+      </div>
+    </div>
+
+    <!-- Right: Accessory Info -->
+    <div class="lg:col-span-2 space-y-4 text-gray-800">
+      <p class="text-2xl font-semibold text-green-600">&#8373; {{ list_acc.price }}</p>
+      <p class="mb-4">{{ list_acc.description }}</p>
+
+      <ul class="space-y-2 text-gray-700">
+        <li><span class="font-semibold">Sender:</span> {{ list_acc.email }}</li>
+        <li><span class="font-semibold">Region:</span> {{ list_acc.region }}, 
+            <span class="font-semibold">Location:</span> {{ list_acc.location }}, 
+            <span class="font-semibold">Contact:</span> {{ list_acc.contact_no }}</li>
+        <li><span class="font-semibold">Color:</span> Exterior - {{ list_acc.color|capfirst }}, Interior - {{ list_acc.interior_color|capfirst }}</li>
+        <li><span class="font-semibold">Accessories:</span> {{ list_acc.accessories }}</li>
+        <li><span class="font-semibold">Posted:</span> {{ list_acc.created|date:"D M Y" }}</li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4 mt-6">
+        <form method="POST">
+          {% csrf_token %}
+          {% if list_acc.approved %}
+          <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">Unapprove</button>
+          {% else %}
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">Approve</button>
+          {% endif %}
+        </form>
+        <a href="{% url 'delete-list-accessories' list_acc.id list_acc.slug %}" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+          Delete
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll("#accessory-carousel .carousel-slide");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => slide.style.opacity = i === index ? "1" : "0");
+    currentSlide = index;
+  }
+
+  function nextSlide() { showSlide((currentSlide + 1) % slides.length); }
+  function prevSlide() { showSlide((currentSlide - 1 + slides.length) % slides.length); }
+
+  showSlide(0);
+</script>
+
+{% endblock %}
+

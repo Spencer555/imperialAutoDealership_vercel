@@ -1,0 +1,175 @@
+{% load widget_tweaks %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto px-4 py-12">
+  <div class="bg-white shadow-2xl rounded-2xl p-8 ring-1 ring-gray-200">
+
+    <!-- Header -->
+    <h1 class="text-3xl md:text-4xl font-bold text-center text-blue-700 mb-8 tracking-tight">
+      Sell Your Car
+    </h1>
+
+    <!-- Error Message -->
+    {% if sell_your_car_form.errors %}
+      <div class="bg-red-100 text-red-800 border border-red-300 px-4 py-3 rounded mb-6 text-sm text-center">
+        {{ sell_your_car_form.errors|capfirst }}
+      </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Title, Name, Contact -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+          {{ sell_your_car_form.title|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+          {{ sell_your_car_form.your_name|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Contact</label>
+          {{ sell_your_car_form.contact|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Make & Model -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Make & Model</label>
+        {{ sell_your_car_form.makes_and_model|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <!-- Condition & Transmission -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+          {{ sell_your_car_form.condition|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Transmission</label>
+          {{ sell_your_car_form.transmission|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Image 1</label>
+          {{ sell_your_car_form.image_1|add_class:"w-full" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Image 2</label>
+          {{ sell_your_car_form.image_2|add_class:"w-full" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Image 3</label>
+          {{ sell_your_car_form.image_3|add_class:"w-full" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Image 4</label>
+          {{ sell_your_car_form.image_4|add_class:"w-full" }}
+        </div>
+      </div>
+
+      <!-- Fuel & Steering -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Fuel</label>
+          {{ sell_your_car_form.fuel|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Steering</label>
+          {{ sell_your_car_form.steering|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Price & Mileage -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+          {{ sell_your_car_form.price|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Mileage</label>
+          {{ sell_your_car_form.mileage|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Color & Interior -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Color</label>
+          {{ sell_your_car_form.color|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Interior Color</label>
+          {{ sell_your_car_form.interior_color|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Region & Year -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Region</label>
+          {{ sell_your_car_form.region|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Year Manufactured</label>
+          {{ sell_your_car_form.year_manufactured|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Accessories -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Accessories</label>
+        {{ sell_your_car_form.accessories|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <!-- Main Image -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Main Image</label>
+        {{ sell_your_car_form.main_image|add_class:"w-full text-sm file:border file:border-gray-300 file:rounded-md file:px-3 file:py-2 file:bg-gray-50 file:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+        {{ sell_your_car_form.description|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 min-h-[120px] focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <!-- Additional Message -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Additional Message</label>
+        {{ sell_your_car_form.anything_u_want_to_tell_us|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <!-- Location & Email -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+          {{ sell_your_car_form.location|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          {{ sell_your_car_form.email|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <!-- Registered -->
+      <div class="flex items-center gap-3">
+        {{ sell_your_car_form.registered }}
+        <label class="text-sm text-gray-700">Registered</label>
+      </div>
+
+      <input type="hidden" name="type" value="sell_your_car" />
+
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg shadow transition duration-300 ease-in-out">
+        Sell Your Car
+      </button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

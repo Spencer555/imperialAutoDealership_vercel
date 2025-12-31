@@ -1,0 +1,29 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="container mx-auto px-4 py-10">
+  <div class="max-w-md mx-auto">
+    <form method="POST" class="bg-white shadow-lg rounded-lg overflow-hidden">
+      {% csrf_token %}
+      <div class="bg-red-600 text-white text-center py-4">
+        <h4 class="text-xl font-semibold">Delete {{ list_acc.car|capfirst }}?</h4>
+      </div>
+      <div class="p-6 text-center space-y-4">
+        <h6 class="text-gray-800 font-medium">Are you sure you want to delete?</h6>
+        <p class="text-gray-600">This action is irreversible</p>
+
+        <div class="flex justify-between mt-6">
+          <button type="submit" class="w-1/2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg mr-2">
+            Confirm
+          </button>
+          <a href="{% url 'detail-list-accessories' list_acc.id list_acc.slug %}" 
+             class="w-1/2 bg-green-600 hover:bg-green-400 text-white px-4 py-2 rounded-lg ml-2">
+            Cancel
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

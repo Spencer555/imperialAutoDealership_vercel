@@ -1,0 +1,128 @@
+{% extends 'layout/index.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <div class="bg-white shadow-2xl rounded-2xl p-8 ring-1 ring-gray-200">
+    
+    <h1 class="text-3xl md:text-4xl font-bold text-center text-blue-700 mb-8 tracking-tight">
+      Create New Car Listing
+    </h1>
+
+    {% if form.errors %}
+      <div class="bg-red-100 text-red-800 border border-red-300 px-4 py-3 rounded mb-6 text-sm text-center">
+        {{ form.errors|capfirst }}
+      </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+          {{ form.title|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Contact Number</label>
+          {{ form.contact_no|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Model & Makes</label>
+        {{ form.makes_and_model|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+          {{ form.condition|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Transmission</label>
+          {{ form.transmission|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Fuel Type</label>
+          {{ form.fuel|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Steering</label>
+          {{ form.steering|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Price (GH₵)</label>
+          {{ form.price|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Mileage</label>
+          {{ form.mileage|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Color</label>
+          {{ form.color|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Interior Color</label>
+          {{ form.interior_color|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Region</label>
+          {{ form.region|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Year Manufactured</label>
+          {{ form.year_manufactured|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Accessories</label>
+        {{ form.accessories|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Main Image</label>
+        {{ form.main_image|add_class:"w-full text-sm file:border file:border-gray-300 file:rounded-md file:px-3 file:py-2 file:bg-gray-50 file:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+        {{ form.description|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+        {{ form.location|add_class:"w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+      </div>
+
+      <div class="flex items-center gap-3">
+        {{ form.registered }}
+        <label class="text-sm text-gray-700">Registered</label>
+      </div>
+
+      <select class="hidden" name="user" required id="id_user">
+        <option value="1" selected></option>
+      </select>
+
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg shadow transition duration-300 ease-in-out">
+        Create Listing
+      </button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

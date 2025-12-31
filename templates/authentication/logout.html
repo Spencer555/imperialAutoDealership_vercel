@@ -1,0 +1,20 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<div class="flex items-center justify-center min-h-screen bg-gray-100 px-4">
+  <div class="w-full max-w-md">
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+      <div class="bg-blue-700 text-white text-center py-4">
+        <h4 class="text-lg font-semibold">Logged Out</h4>
+      </div>
+      <div class="p-6 text-center">
+        <p class="mb-4 text-gray-700 text-sm">Do you want to log in again?</p>
+        <a href="{% url 'login' %}" class="w-full inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm font-medium transition">
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

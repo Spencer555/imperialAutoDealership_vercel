@@ -1,0 +1,91 @@
+{% extends 'layout/index.html' %}
+{% block content %}
+
+<!-- Page Title -->
+<h4 class="text-2xl font-bold text-blue-700 text-center mt-10">
+  ({{ count }}) Attended Car Rental Requests
+</h4>
+
+<!-- Search Bar -->
+<div class="max-w-3xl mx-auto mt-8 px-4">
+  <form method="GET" action="{% url 'search-car-rent-attended' %}" class="flex items-center gap-2">
+    <input
+      type="search"
+      name="q"
+      placeholder="Search Attended Enquiries"
+      aria-label="Search"
+      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+    />
+    <button
+      type="submit"
+      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200 text-sm flex items-center justify-center"
+    >
+      {% include "svgs/search.html" %}
+    </button>
+  </form>
+</div>
+
+<!-- Cards -->
+<div class="max-w-7xl mx-auto px-4 mt-10">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for enquiry in rent_car %}
+    <a href="{% url 'detail-car-rent' enquiry.slug enquiry.id %}" class="block">
+      <div class="bg-white border border-gray-200 shadow-md rounded-lg p-4 hover:shadow-lg transition duration-200">
+        <p class="text-gray-700 text-sm font-semibold">{{ enquiry.car.car|capfirst }}</p>
+        <p class="text-gray-700 text-sm"><strong>Name:</strong> {{ enquiry.name }}</p>
+        <p class="text-gray-700 text-sm"><strong>Contact:</strong> {{ enquiry.contact }}</p>
+        <p class="text-gray-700 text-sm"><strong>Location:</strong> {{ enquiry.location }}</p>
+        <p class="text-gray-700 text-sm"><strong>Region:</strong> {{ enquiry.region }}</p>
+        <p class="text-gray-700 text-sm"><strong>Email:</strong> {{ enquiry.email }}</p>
+        <p class="text-gray-500 text-xs"><strong>Sent:</strong> {{ enquiry.created }}</p>
+        <p class="text-gray-500 text-xs">{{ enquiry.sent }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated and page_obj.has_other_pages %}
+<div class="mt-12 flex justify-center">
+  <nav>
+    <ul class="inline-flex items-center -space-x-px text-sm">
+      {% if page_obj.has_previous %}
+      <li>
+        <a href="?page=1" class="px-3 py-2 ml-0 leading-tight text-gray-700 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100">First</a>
+      </li>
+      <li>
+        <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-2 leading-tight text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">Previous</a>
+      </li>
+      {% else %}
+      <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300 rounded-l-lg">First</span></li>
+      <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300">Previous</span></li>
+      {% endif %}
+
+      {% for i in page_obj.paginator.page_range %}
+        {% if i == page_obj.number %}
+          <li><span class="px-3 py-2 text-white bg-blue-600 border border-gray-300">{{ i }}</span></li>
+        {% elif i > page_obj.number|add:"-3" and i < page_obj.number|add:"3" %}
+          <li><a href="?page={{ i }}" class="px-3 py-2 text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">{{ i }}</a></li>
+        {% elif i == page_obj.number|add:"-3" or i == page_obj.number|add:"3" %}
+          <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300">...</span></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li>
+        <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-2 leading-tight text-gray-700 bg-white border border-gray-300 hover:bg-gray-100">Next</a>
+      </li>
+      <li>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="px-3 py-2 leading-tight text-gray-700 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100">Last</a>
+      </li>
+      {% else %}
+      <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300">Next</span></li>
+      <li><span class="px-3 py-2 text-gray-400 bg-gray-100 border border-gray-300 rounded-r-lg">Last</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+{% endif %}
+
+{% endblock %}
