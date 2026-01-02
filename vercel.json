@@ -1,14 +1,14 @@
 {
     "builds": [
         {
-            "src": "projectname/wsgi.py",
+            "src": "Imperial_Auto_Dealership/wsgi.py",
             "use": "@vercel/python"
         }
     ],
     "routes": [
         {
             "src": "/(.*)",
-            "dest": "projectname/wsgi.py"
+            "dest": "Imperial_Auto_Dealership/wsgi.py"
         }
     ]
 }
